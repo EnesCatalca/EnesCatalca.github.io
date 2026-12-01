@@ -1,7 +1,6 @@
 // Living prints: scenes drawn in code so their parts can actually move.
 // 1) The assembly line: printed ants walk a four-frame cycle and carry printed loads on a running belt with turning gears.
-// 2) The octopus's paper ribbon: fed out of the typewriter, swaying, its gouge marks sliding down.
-// Both run only on screen and stop for reduced motion (one still frame is drawn instead).
+// It runs only on screen and stop for reduced motion (one still frame is drawn instead).
 const NS = 'http://www.w3.org/2000/svg';
 const INK = '#13110e';
 const PAPER = '#dfdcd5';
@@ -96,53 +95,5 @@ function assemblyLine(host) {
   host.classList.add('canli');
 }
 
-/* ── 2. The paper ribbon ────────────────────────── */
-function ribbon(wrap) {
-  const svg = el('svg', { viewBox: '0 0 1024 1536', 'aria-hidden': 'true', class: 'kurdele' });
-  wrap.append(svg);
-  const g = el('g', {}, svg);
-  const body = el('path', { fill: RED }, g);
-  const cuts = el('g', {}, g);
-  const marks = Array.from({ length: 14 }, () => el('path', { stroke: PAPER, 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }, cuts));
-  // Centerline from the typewriter platen down to the floor, then curling right along it.
-  const C = [[560, 890], [556, 990], [590, 1120], [660, 1250], [630, 1360], [700, 1440], [820, 1452], [880, 1440]];
-  const at = (s, t) => {
-    const f = s * (C.length - 1), i = Math.min(C.length - 2, Math.floor(f)), u = f - i;
-    const p0 = C[Math.max(0, i - 1)], p1 = C[i], p2 = C[i + 1], p3 = C[Math.min(C.length - 1, i + 2)];
-    const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
-    let x = cr(p0[0], p1[0], p2[0], p3[0]), y = cr(p0[1], p1[1], p2[1], p3[1]);
-    const sway = Math.sin(t * 1.7 - s * 6) * 26 * Math.sin(Math.min(1, s * 1.4) * Math.PI) * (s < 0.82 ? 1 : (1 - s) * 5);
-    x += sway;
-    y += Math.sin(t * 2.3 - s * 9) * 4 * s;
-    return [x, y];
-  };
-  const N = 48;
-  loop(wrap, (t) => {
-    const L = [], R = [];
-    for (let k = 0; k <= N; k++) {
-      const s = k / N, [x, y] = at(s, t), [x2, y2] = at(Math.min(1, s + 0.01), t);
-      let nx = -(y2 - y), ny = x2 - x; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
-      const w = 34 + s * 22 + Math.sin(t * 3 + s * 12) * 3;
-      L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]);
-    }
-    body.setAttribute('d', 'M' + L.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L') + 'L' + R.reverse().map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z');
-    // Gouge marks ride the paper as it feeds out.
-    marks.forEach((mk, i) => {
-      const s = ((i / marks.length) + t * 0.05) % 1;
-      if (s < 0.04 || s > 0.97) { mk.setAttribute('d', ''); return; }
-      const [x, y] = at(s, t), [x2, y2] = at(s + 0.01, t);
-      let nx = -(y2 - y), ny = x2 - x; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
-      const len = 16 + (i % 3) * 8, off = ((i * 37) % 30) - 15;
-      mk.setAttribute('d', `M${(x + nx * (off - len / 2)).toFixed(1)} ${(y + ny * (off - len / 2)).toFixed(1)}L${(x + nx * (off + len / 2) + (x2 - x) * 2).toFixed(1)} ${(y + ny * (off + len / 2) + (y2 - y) * 2).toFixed(1)}`);
-    });
-  });
-}
-
 const line = document.getElementById('hat');
 if (line) ready([...FRAMES, ...ITEMS.map(([n]) => `assets/l/esya-${n}.webp`)]).then(() => assemblyLine(line));
-// The hero keeps the full print (ribbon included) until the live ribbon is ready to take its place.
-const octo = document.getElementById('ahtapot');
-if (octo) {
-  const img = octo.querySelector('img');
-  ready(['assets/l/ahtapot-govde.webp']).then(() => { img.src = 'assets/l/ahtapot-govde.webp'; ribbon(octo); });
-}
