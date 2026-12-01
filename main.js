@@ -51,9 +51,3 @@ const roll = () => {
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(roll); } }, { passive: true });
 addEventListener('resize', roll);
 roll();
-
-// The belt only runs while it is on screen.
-const belt = document.getElementById('hat');
-if (belt && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => belt.classList.toggle('durdu', !e.isIntersecting)).observe(belt);
-}

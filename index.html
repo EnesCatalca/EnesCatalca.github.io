@@ -21,6 +21,7 @@
     }, 3000);
   </script>
   <script src="main.js" defer></script>
+  <script src="canli.js" defer></script>
 </head>
 <body>
   <!-- Carved edges: headings, frames and buttons go through one of these. -->
@@ -50,7 +51,7 @@
   <main id="top">
     <!-- The octopus runs every machine at once: the agent at work. -->
     <section class="hero" aria-labelledby="hero-h">
-      <img class="hatip" src="assets/l/ahtapot.webp" alt="An octopus in spectacles working eight machines at once, a red paper ribbon pouring out of its typewriter" width="1024" height="1536">
+      <div class="hatip" id="ahtapot" role="img" aria-label="An octopus in spectacles working eight machines at once, a red paper ribbon pouring out of its typewriter"><img src="assets/l/ahtapot.webp" alt="" width="1024" height="1536"></div>
       <div class="hero-text">
         <h1 id="hero-h" class="oyma">Building toward agents that work.</h1>
         <div class="bubble">
@@ -64,10 +65,8 @@
       </div>
     </section>
 
-    <!-- The assembly line's black belt opens the work section. One seamless tile, repeated. -->
-    <figure class="audience" aria-hidden="true">
-      <div class="hat-track" id="hat"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"></div>
-    </figure>
+    <!-- The assembly line is drawn in code (canli.js) so the ants really walk. Without JS a still print tile shows. -->
+    <figure class="audience" id="hat" aria-hidden="true"></figure>
 
     <section class="blok" id="work" aria-labelledby="work-h">
       <div class="blok-head">
