@@ -42,7 +42,7 @@ h1, h2, p, ol, ul, figure { margin: 0; }
 
 main { overflow-x: clip; }
 
-/* ── Hero: the goat speaks ────────── */
+/* ── Hero: the octopus at work ───── */
 .hero {
   max-width: var(--max); margin: auto; padding: clamp(20px, 4vw, 56px) var(--gut) 0;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: start;
@@ -52,7 +52,7 @@ main { overflow-x: clip; }
 .hero h1 { max-width: 13ch; }
 .bubble { position: relative; margin-top: 36px; padding: 26px 30px; max-width: 34em; background: var(--sheet); }
 .bubble::before { content: ""; position: absolute; inset: 0; border: 9px solid var(--ink); filter: url(#oy); pointer-events: none; }
-/* The tail points back at the goat. */
+/* The tail points back at the octopus. */
 .bubble::after {
   content: ""; position: absolute; left: -34px; top: 34px; width: 44px; height: 38px;
   background: var(--ink); clip-path: polygon(100% 0, 0 55%, 100% 100%, 100% 78%, 34% 55%, 100% 22%);
@@ -68,7 +68,7 @@ main { overflow-x: clip; }
 }
 .hero-muhur { order: -1; align-self: flex-start; margin: 0 0 26px 6px; }
 
-/* ── Audience on the bench ────────── */
+/* ── Assembly line into the work ── */
 .audience { margin-top: clamp(30px, 6vw, 80px); }
 .audience img { width: 100%; max-width: 1500px; margin: 0 auto -2px; }
 
@@ -109,10 +109,10 @@ a.damga:focus-visible img { box-shadow: 0 0 0 14px var(--focus); }
 .pr strong { font: 400 1.7rem/1 var(--oyma); }
 .pr-muhur { position: absolute; right: -10px; top: -30px; }
 
-/* ── Contact: printed by the bear ─── */
+/* ── Contact: the raven's letter ── */
 .contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; padding-bottom: clamp(48px, 6vw, 80px); }
-.ayi { grid-area: 1 / 1; width: 118%; max-width: none; }
-.kagit { grid-area: 1 / 2; position: relative; z-index: 1; margin-top: 44%; padding: 30px 28px; display: grid; gap: 18px; justify-items: start; }
+.ayi { grid-area: 1 / 1; width: 104%; max-width: none; }
+.kagit { grid-area: 1 / 2; position: relative; z-index: 1; margin-top: 24%; padding: 30px 28px; display: grid; gap: 18px; justify-items: start; }
 .kagit::before { content: ""; position: absolute; inset: 0; background: var(--sheet); border: 8px solid var(--ink); filter: url(#oy); z-index: -1; }
 .kagit-muhur { position: absolute; right: -8px; top: -34px; }
 .dugme {
