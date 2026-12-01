@@ -10,7 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // Hide-then-animate only when JS runs; if main.js never arrives, show everything after 3 s.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (window.__anim) return;
+      document.documentElement.classList.add('ready');
+      document.querySelectorAll('[data-reveal]').forEach(function (e) { e.classList.add('in'); });
+      var k = document.getElementById('kagit'); if (k) k.classList.add('printed');
+    }, 3000);
+  </script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -18,7 +27,13 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <filter id="oy" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="7" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="ince" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <!-- Boiling ink: the same carve, re-cut four times a second, like hand-drawn line boil. -->
+    <filter id="kaynar" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="7" result="g"><animate attributeName="seed" values="7;19;31;43" dur=".9s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="g" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="kaynar-ince" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="g"><animate attributeName="seed" values="3;11;23;37" dur=".9s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="g" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
   </svg>
+
+  <!-- An ink roller runs along the top as you scroll, leaving a red stripe. -->
+  <div class="merdane" aria-hidden="true"><span class="iz" id="iz"></span><span class="silindir" id="silindir"></span></div>
 
   <a class="skip" href="#work">Skip to work</a>
 
@@ -49,9 +64,9 @@
       </div>
     </section>
 
-    <!-- The assembly line's black belt opens the work section. -->
+    <!-- The assembly line's black belt opens the work section. One seamless tile, repeated. -->
     <figure class="audience" aria-hidden="true">
-      <img src="assets/l/hat.webp" alt="" width="2000" height="667">
+      <div class="hat-track" id="hat"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"><img src="assets/l/hat-seri.webp" alt="" width="820" height="667"></div>
     </figure>
 
     <section class="blok" id="work" aria-labelledby="work-h">
@@ -60,27 +75,27 @@
         <p>Five repositories, mostly computer vision.</p>
       </div>
       <ol class="damgalar" role="list">
-        <li><a class="damga" href="https://github.com/EnesCatalca/YOLO_Ders">
+        <li data-reveal style="--i:0"><a class="damga" href="https://github.com/EnesCatalca/YOLO_Ders">
           <img src="assets/l/d-yolo.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">01 · Python</span><strong>YOLO object detection</strong>
           <span class="d">YOLOv3 on images, video and an Android camera, plus a custom YOLOv4 trained on 800 labelled images to spot Boston Dynamics' Spot.</span></a></li>
-        <li><a class="damga" href="https://github.com/EnesCatalca/image-dataset-collector">
+        <li data-reveal style="--i:1"><a class="damga" href="https://github.com/EnesCatalca/image-dataset-collector">
           <img src="assets/l/d-dataset.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">02 · JavaScript</span><strong>Image Dataset Collector</strong>
           <span class="d">A Chrome and Brave extension that saves web images into your folder as sequentially numbered JPEGs.</span></a></li>
-        <li><a class="damga" href="https://github.com/EnesCatalca/FaceGuard">
+        <li data-reveal style="--i:2"><a class="damga" href="https://github.com/EnesCatalca/FaceGuard">
           <img src="assets/l/d-faceguard.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">03 · Python</span><strong>FaceGuard</strong>
           <span class="d">Locks Windows when the webcam stops seeing you. Built on YuNet and SFace. A convenience lock, not access control.</span></a></li>
-        <li><a class="damga" href="https://github.com/EnesCatalca/opencv">
+        <li data-reveal style="--i:3"><a class="damga" href="https://github.com/EnesCatalca/opencv">
           <img src="assets/l/d-opencv.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">04 · Python</span><strong>OpenCV notes</strong>
           <span class="d">Worked examples from image basics to plate reading, vehicle counting and hand gestures. Written in Turkish.</span></a></li>
-        <li><a class="damga" href="https://github.com/EnesCatalca/mal-tierlist-maker">
+        <li data-reveal style="--i:4"><a class="damga" href="https://github.com/EnesCatalca/mal-tierlist-maker">
           <img src="assets/l/d-tierlist.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">05 · React</span><strong>MAL Tierlist Maker</strong>
           <span class="d">Turns a MyAnimeList profile into a tier list you can rearrange by dragging and export as PNG.</span></a></li>
-        <li class="damga bos">
+        <li class="damga bos" data-reveal style="--i:5">
           <img src="assets/l/d-agent.webp" alt="" width="380" height="380" loading="lazy">
           <span class="no">06 · Soon</span><strong>An agent</strong>
           <span class="d">The first project in the new direction. In progress.</span></li>
@@ -89,7 +104,7 @@
 
     <section class="oss" id="open-source" aria-labelledby="oss-h">
       <h2 id="oss-h" class="oyma kucuk">Open source</h2>
-      <a class="kutu pr" href="https://github.com/avenoxai/avenoxbeyin/pull/881">
+      <a class="kutu pr" data-reveal href="https://github.com/avenoxai/avenoxbeyin/pull/881">
         <img src="assets/l/d-oss.webp" alt="" width="380" height="380" loading="lazy">
         <span class="pr-text">
           <strong>avenoxbeyin</strong>
@@ -102,7 +117,7 @@
 
     <!-- The raven brings the letter; the contact sheet prints beside it. -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
-      <img class="ayi" src="assets/l/kuzgun.webp" alt="A raven landing on a mailbox with a red-sealed letter in its beak" width="1400" height="933" loading="lazy">
+      <img class="ayi" data-reveal src="assets/l/kuzgun.webp" alt="A raven landing on a mailbox with a red-sealed letter in its beak" width="1400" height="933" loading="lazy">
       <div class="kagit" id="kagit">
         <h2 id="contact-h" class="oyma kucuk">Get in touch</h2>
         <p>Open an issue on any repository, or find me on GitHub.</p>
