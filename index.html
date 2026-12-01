@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enes Catalca</title>
   <meta name="description" content="Enes Catalca: focusing on LLMs, AI agents and automation.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dfdcd5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="main.js" defer></script>
 </head>
 <body>
+  <!-- Carved edges: headings, frames and buttons go through one of these. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="oy" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="7" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ince" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+
   <a class="skip" href="#work">Skip to work</a>
 
   <header class="top">
@@ -26,76 +33,92 @@
   </header>
 
   <main id="top">
+    <!-- The goat makes the speech. -->
     <section class="hero" aria-labelledby="hero-h">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Building</p>
-      <h1 id="hero-h">Building toward <em>agents that work.</em></h1>
-      <p class="lede">I'm Enes. My focus now is large language models, AI agents and automation. My public projects so far are mostly computer vision; building in this new direction is what comes next.</p>
-      <dl class="facts">
-        <div><dt>Focus</dt><dd>LLMs, agents, automation</dd></div>
-        <div><dt>Base</dt><dd>Python</dd></div>
-        <div><dt>Earlier</dt><dd>Computer vision</dd></div>
-        <div><dt>Elsewhere</dt><dd><a href="https://github.com/EnesCatalca">github.com/EnesCatalca</a></dd></div>
-      </dl>
+      <img class="hatip" src="assets/l/hatip.webp" alt="A goat in a red necktie standing on a crate, giving a speech" width="1024" height="1536">
+      <div class="hero-text">
+        <h1 id="hero-h" class="oyma">Building toward agents that work.</h1>
+        <div class="bubble">
+          <p>I'm Enes. My focus now is large language models, AI agents and automation. My public projects so far are mostly computer vision; building in this new direction is what comes next.</p>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li><b>Focus</b> LLMs, agents, automation</li>
+          <li><b>Base</b> Python</li>
+        </ul>
+        <span class="muhur hero-muhur" aria-hidden="true">BUILDING</span>
+      </div>
     </section>
 
-    <section class="block" id="work" aria-labelledby="work-h">
-      <header class="block-head">
-        <h2 id="work-h">Earlier work</h2>
+    <!-- The audience sits on the bench that opens the work section. -->
+    <figure class="audience" aria-hidden="true">
+      <img src="assets/l/seyirci.webp" alt="" width="2172" height="724">
+    </figure>
+
+    <section class="blok" id="work" aria-labelledby="work-h">
+      <div class="blok-head">
+        <h2 id="work-h" class="oyma kucuk">Earlier work</h2>
         <p>Five repositories, mostly computer vision.</p>
-      </header>
-
-      <ol class="index" role="list">
-        <li><a href="https://github.com/EnesCatalca/YOLO_Ders" data-img="assets/p/hawk.webp">
-          <span class="n">01</span><strong>YOLO object detection</strong>
-          <span class="d">YOLOv3 on images, video and an Android camera, plus a custom YOLOv4 trained on 800 labelled images to spot Boston Dynamics' Spot.</span>
-          <span class="t">Python</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/EnesCatalca/image-dataset-collector" data-img="assets/p/prints.webp">
-          <span class="n">02</span><strong>Image Dataset Collector</strong>
-          <span class="d">A Chrome and Brave extension that saves web images into your folder as sequentially numbered JPEGs.</span>
-          <span class="t">JavaScript</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/EnesCatalca/FaceGuard" data-img="assets/p/mask.webp">
-          <span class="n">03</span><strong>FaceGuard</strong>
-          <span class="d">Locks Windows when the webcam stops seeing you. Built on YuNet and SFace. A convenience lock, not access control.</span>
-          <span class="t">Python</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/EnesCatalca/opencv" data-img="assets/p/owl.webp">
-          <span class="n">04</span><strong>OpenCV notes</strong>
-          <span class="d">Worked examples from image basics to plate reading, vehicle counting and hand gestures. Written in Turkish.</span>
-          <span class="t">Python</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/EnesCatalca/mal-tierlist-maker" data-img="assets/p/pagoda.webp">
-          <span class="n">05</span><strong>MAL Tierlist Maker</strong>
-          <span class="d">Turns a MyAnimeList profile into a tier list you can rearrange by dragging and export as PNG.</span>
-          <span class="t">React</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li class="next">
-          <span class="n">06</span><strong>An agent</strong>
-          <span class="d">The first project in the new direction. In progress.</span>
-          <span class="t">Soon</span>
-        </li>
-      </ol>
-      <img class="peek" id="peek" alt="" width="480" height="480" aria-hidden="true">
-    </section>
-
-    <section class="block" id="open-source" aria-labelledby="oss-h">
-      <header class="block-head">
-        <h2 id="oss-h">Open source</h2>
-        <p>Contributions to other projects.</p>
-      </header>
-      <ol class="index" role="list">
-        <li><a href="https://github.com/avenoxai/avenoxbeyin/pull/881">
-          <span class="n">PR</span><strong>avenoxbeyin <span class="badge">Merged</span></strong>
-          <span class="d">A persistent memory system for AI coding agents. My fix makes its command line name a refused state write instead of failing with a bare PermissionError.</span>
-          <span class="t">Python</span><span class="go" aria-hidden="true">↗</span></a></li>
+      </div>
+      <ol class="damgalar" role="list">
+        <li><a class="damga" href="https://github.com/EnesCatalca/YOLO_Ders">
+          <img src="assets/l/d-sor.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">01 · Python</span><strong>YOLO object detection</strong>
+          <span class="d">YOLOv3 on images, video and an Android camera, plus a custom YOLOv4 trained on 800 labelled images to spot Boston Dynamics' Spot.</span></a></li>
+        <li><a class="damga" href="https://github.com/EnesCatalca/image-dataset-collector">
+          <img src="assets/l/d-begeni.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">02 · JavaScript</span><strong>Image Dataset Collector</strong>
+          <span class="d">A Chrome and Brave extension that saves web images into your folder as sequentially numbered JPEGs.</span></a></li>
+        <li><a class="damga" href="https://github.com/EnesCatalca/FaceGuard">
+          <img src="assets/l/d-maskotlu.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">03 · Python</span><strong>FaceGuard</strong>
+          <span class="d">Locks Windows when the webcam stops seeing you. Built on YuNet and SFace. A convenience lock, not access control.</span></a></li>
+        <li><a class="damga" href="https://github.com/EnesCatalca/opencv">
+          <img src="assets/l/d-konu.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">04 · Python</span><strong>OpenCV notes</strong>
+          <span class="d">Worked examples from image basics to plate reading, vehicle counting and hand gestures. Written in Turkish.</span></a></li>
+        <li><a class="damga" href="https://github.com/EnesCatalca/mal-tierlist-maker">
+          <img src="assets/l/d-yeni.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">05 · React</span><strong>MAL Tierlist Maker</strong>
+          <span class="d">Turns a MyAnimeList profile into a tier list you can rearrange by dragging and export as PNG.</span></a></li>
+        <li class="damga bos">
+          <img src="assets/l/d-yap.webp" alt="" width="380" height="380" loading="lazy">
+          <span class="no">06 · Soon</span><strong>An agent</strong>
+          <span class="d">The first project in the new direction. In progress.</span></li>
       </ol>
     </section>
 
-    <section class="block contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Get in touch</h2>
-      <p class="big"><a href="https://github.com/EnesCatalca">Open an issue on any repository, or find me <em>on GitHub</em> <span aria-hidden="true">→</span></a></p>
+    <section class="oss" id="open-source" aria-labelledby="oss-h">
+      <h2 id="oss-h" class="oyma kucuk">Open source</h2>
+      <a class="kutu pr" href="https://github.com/avenoxai/avenoxbeyin/pull/881">
+        <img src="assets/l/d-gorsel.webp" alt="" width="380" height="380" loading="lazy">
+        <span class="pr-text">
+          <strong>avenoxbeyin</strong>
+          <span>A persistent memory system for AI coding agents. My fix makes its command line name a refused state write instead of failing with a bare PermissionError.</span>
+          <span class="no">Pull request 881 <span aria-hidden="true">↗</span></span>
+        </span>
+        <span class="muhur pr-muhur" aria-hidden="true">MERGED</span>
+      </a>
     </section>
+
+    <!-- The bear pulls the press; the contact sheet comes out of it. -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <img class="ayi" src="assets/l/baski.webp" alt="A bear in a red cap turning the wheel of a printing press" width="1536" height="1024" loading="lazy">
+      <div class="kagit" id="kagit">
+        <h2 id="contact-h" class="oyma kucuk">Get in touch</h2>
+        <p>Open an issue on any repository, or find me on GitHub.</p>
+        <a class="dugme" href="https://github.com/EnesCatalca">@EnesCatalca <span aria-hidden="true">↗</span></a>
+        <span class="muhur kagit-muhur" aria-hidden="true">OPEN</span>
+      </div>
+    </section>
+    <figure class="landscape" aria-hidden="true">
+      <img src="assets/l/manzara.webp" alt="" width="2172" height="724" loading="lazy">
+    </figure>
+
   </main>
 
   <footer class="foot">
     <span>© 2026 Enes Catalca</span>
-    <a href="#top">Back to top ↑</a>
+    <span>Hand-printed in two inks</span>
   </footer>
 </body>
 </html>
