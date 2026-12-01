@@ -46,7 +46,7 @@ const ITEMS = [['deste', 108], ['kagit', 149], ['kutu', 107], ['disli', 116], ['
 const ready = (srcs) => Promise.all(srcs.map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }));
 
 function assemblyLine(host) {
-  const W = 1600, H = 440, BELT = 350;
+  const W = 1600, H = 470, BELT = 360;
   const box = { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMax slice', 'aria-hidden': 'true', class: 'hat-svg' };
   // The still belt body lives in its own SVG with the carved-edge filter, so it is never repainted;
   // everything that moves sits in a second, unfiltered SVG on top.
@@ -54,18 +54,23 @@ function assemblyLine(host) {
   const svg = el('svg', box);
   host.append(base, svg);
   const carved = el('g', { filter: 'url(#ince)' }, base);
-  el('rect', { x: 0, y: BELT + 10, width: W, height: H - BELT, fill: INK }, carved);
-  el('rect', { x: 0, y: BELT, width: W, height: 12, fill: INK }, carved);
+  // A real conveyor: the belt loops around the rollers. Top run carries the ants to the right,
+  // bottom run returns to the left, and the toothed rollers turn between the two runs.
+  const TOP = 16, BOT = 14, MID = (BELT + TOP + (H - BOT)) / 2;
+  el('rect', { x: 0, y: BELT, width: W, height: TOP, fill: INK }, carved);
+  el('rect', { x: 0, y: H - BOT, width: W, height: BOT + 4, fill: INK }, carved);
   const belt = el('g', {}, svg);
-  const dashes = el('g', {}, belt);
-  for (let x = -80; x < W + 80; x += 40) el('path', { d: `M${x} ${BELT + 30}h22`, stroke: PAPER, 'stroke-width': 4, 'stroke-linecap': 'round' }, dashes);
-  const lip = el('g', {}, belt);
-  for (let x = -48; x < W + 48; x += 24) el('rect', { x, y: BELT + 3, width: 12, height: 5, rx: 2, fill: PAPER }, lip);
+  const lip = el('g', {}, belt);       // studs on the top run, moving right
+  for (let x = -48; x < W + 48; x += 24) el('rect', { x, y: BELT + 5, width: 12, height: 5, rx: 2, fill: PAPER }, lip);
+  const back = el('g', {}, belt);      // studs on the bottom run, moving left
+  for (let x = -48; x < W + 48; x += 24) el('rect', { x, y: H - BOT + 5, width: 12, height: 4, rx: 2, fill: PAPER }, back);
+  const R = (H - BOT - BELT - TOP) / 2 - 2;   // rollers touch both runs
   const gears = [];
   for (let x = 100; x < W; x += 200) {
     const g = el('g', {}, belt);
-    el('path', { d: gearPath(24, 9), fill: PAPER }, g);
-    el('circle', { r: 8, fill: INK }, g);
+    el('path', { d: gearPath(R, 10), fill: INK }, g);
+    el('circle', { r: R * 0.34, fill: PAPER }, g);
+    el('circle', { r: R * 0.12, fill: INK }, g);
     gears.push([x, g]);
   }
   const SPAN = W + ANT_W * 2 + 100;   // wrap fully off both edges, even when slice shows the whole width
@@ -77,9 +82,10 @@ function assemblyLine(host) {
   });
 
   loop(host, (t) => {
-    dashes.setAttribute('transform', `translate(${(t * 60) % 40} 0)`);
     lip.setAttribute('transform', `translate(${(t * 60) % 24} 0)`);
-    for (const [x, g] of gears) g.setAttribute('transform', `translate(${x} ${BELT + 62}) rotate(${(t * 140) % 360})`);
+    back.setAttribute('transform', `translate(${-(t * 60) % 24} 0)`);
+    // Roller surface speed matches the belt (60 units/s): degrees = distance / r.
+    for (const [x, g] of gears) g.setAttribute('transform', `translate(${x} ${MID}) rotate(${((t * 60) / R * 57.3) % 360})`);
     for (const a of ants) {
       const x = ((a.x0 + t * 70) % SPAN) - ANT_W - 50;
       const p = t * 7.5 + a.ph;                  // walk phase: one frame per quarter turn

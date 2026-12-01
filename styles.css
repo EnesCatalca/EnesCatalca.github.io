@@ -70,7 +70,7 @@ main { overflow-x: clip; }
 
 /* ── Assembly line into the work ── */
 .audience { margin-top: clamp(30px, 6vw, 80px); }
-.audience { overflow: hidden; height: clamp(190px, 30vw, 440px); margin-bottom: -2px; }
+.audience { overflow: hidden; height: max(190px, calc(100vw / 3.4)); margin-bottom: -2px; }
 .audience { background: url("assets/l/hat-seri.webp") repeat-x left bottom / auto 100%; }
 .audience.canli { background: none; }
 .audience { position: relative; }
