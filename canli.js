@@ -103,3 +103,80 @@ function assemblyLine(host) {
 
 const line = document.getElementById('hat');
 if (line) ready([...FRAMES, ...ITEMS.map(([n]) => `assets/l/esya-${n}.webp`)]).then(() => assemblyLine(line));
+
+/* ── 2. The raven ───────────────────────────────── */
+// Idle: now and then it ruffles. Hover (mouse): it gets annoyed and flaps. Click / Enter / Space: it takes off and comes back.
+const RAVEN = [0, 1, 2, 3].map((i) => `assets/l/kuzgun-${i}.webp`);
+const LINES = ['KRAA!', 'Hey!', 'Busy here.', 'Mail first.', 'Fine. Bye.'];
+const kept = [];   // decoded frames stay referenced so swaps never flash blank
+
+function raven(btn) {
+  const img = btn.querySelector('img');
+  const say = document.getElementById('kraa');          // visual stamp, aria-hidden
+  const status = document.getElementById('kuzgun-durum'); // screen-reader status, written on click only
+  let frame = 0, flap = 0, hush = 0, said = 0, flying = false, hovering = false, visible = false, ruffleT = 0, landT = 0;
+  const show = (f) => { if (f !== frame) { frame = f; img.src = RAVEN[f]; } };
+  const shout = (text) => {
+    say.textContent = text;
+    say.classList.add('on');
+    clearTimeout(hush);
+    hush = setTimeout(() => say.classList.remove('on'), 1400);
+  };
+  const startFlap = (seq, ms) => {
+    clearInterval(flap);
+    let i = 0;
+    flap = setInterval(() => show(seq[i++ % seq.length]), ms);
+  };
+  const stopFlap = () => { clearInterval(flap); flap = 0; show(0); };
+  const land = () => {
+    clearTimeout(landT);
+    if (!flying) return;
+    flying = false;
+    btn.classList.remove('ucuyor');
+    hovering && !still ? startFlap([1, 2, 3, 2], 110) : stopFlap();
+  };
+
+  btn.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = true;
+    if (flying) return;
+    shout(LINES[0]);
+    if (!still) startFlap([1, 2, 3, 2], 110);
+  });
+  btn.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = false;
+    if (!flying) stopFlap();
+  });
+  btn.addEventListener('click', () => {
+    said = (said + 1) % LINES.length;
+    shout(LINES[said]);
+    status.textContent = `The raven says: ${LINES[said]}`;
+    if (still || flying) return;
+    flying = true;
+    startFlap([2, 3], 90);
+    btn.classList.add('ucuyor');
+    landT = setTimeout(land, 2100);   // in case animationend never comes (hidden, motion setting changed)
+  });
+  img.addEventListener('animationend', land);
+
+  // A small ruffle every few seconds, only while the raven is on screen.
+  const ruffle = () => {
+    if (!visible) return;
+    if (!flap && !flying) { show(1); setTimeout(() => { if (!flap && !flying) show(0); }, 180); }
+    ruffleT = setTimeout(ruffle, 4000 + Math.random() * 4000);
+  };
+  if (!still) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      clearTimeout(ruffleT);
+      if (visible) ruffleT = setTimeout(ruffle, 2500);
+    }).observe(btn);
+  }
+}
+
+const crow = document.getElementById('kuzgun');
+if (crow) {
+  const imgs = RAVEN.map((src) => { const i = new Image(); i.src = src; kept.push(i); return i.decode().catch(() => {}); });
+  Promise.all(imgs).then(() => raven(crow));
+}

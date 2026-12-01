@@ -114,9 +114,16 @@
       </a>
     </section>
 
-    <!-- The raven brings the letter; the contact sheet prints beside it. -->
+    <!-- The raven sits on the mailbox: hover and it gets ruffled, click and it takes off and comes back. -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
-      <img class="ayi" data-reveal src="assets/l/kuzgun.webp" alt="A raven landing on a mailbox with a red-sealed letter in its beak" width="1400" height="933" loading="lazy">
+      <div class="ayi kuzgun-sahne" data-reveal>
+        <img class="posta" src="assets/l/posta-kutusu.webp" alt="" width="703" height="557" loading="lazy">
+        <button class="kuzgun" id="kuzgun" type="button" aria-label="Startle the raven on the mailbox">
+          <img src="assets/l/kuzgun-0.webp" alt="" width="353" height="260">
+        </button>
+        <span class="kraa" id="kraa" aria-hidden="true"></span>
+        <span class="sr" id="kuzgun-durum" role="status"></span>
+      </div>
       <div class="kagit" id="kagit">
         <h2 id="contact-h" class="oyma kucuk">Get in touch</h2>
         <p>Open an issue on any repository, or find me on GitHub.</p>

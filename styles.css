@@ -223,3 +223,39 @@ a.damga:focus-visible img { box-shadow: 0 0 0 14px var(--focus); }
 }
 @keyframes vur { from { transform: rotate(-14deg) scale(2.1); opacity: 0; } to { transform: rotate(-9deg); opacity: 1; } }
 @media print { .js [data-reveal], .js .hatip, .js .hero h1 .w, .js .bubble, .js .facts, .js .muhur { opacity: 1 !important; clip-path: none !important; animation: none !important; } }
+
+/* ── The raven on the mailbox ─────────────────── */
+.kuzgun-sahne { position: relative; padding-top: 40%; }
+.kuzgun-sahne .posta { width: 100%; display: block; }
+/* Measured from the prints (in scene widths): the arch top is 0.40 + 0.068 down and the raven is 0.457 tall,
+   so top: 1.1% puts its feet on the arch; left lines its feet up with the arch's middle. */
+.kuzgun {
+  position: absolute; left: 11.7%; top: 1.1%; width: 62%;
+  padding: 0; border: 0; background: none; cursor: pointer; color: inherit;
+}
+.kuzgun img { width: 100%; display: block; pointer-events: none; }
+.kuzgun:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; box-shadow: none; }
+.kraa {
+  position: absolute; left: 66%; top: 2%;
+  font: 400 1.3rem/1 var(--oyma); color: var(--red); white-space: nowrap;
+  border: 6px solid; padding: 8px 10px 10px; background: var(--kagit);
+  transform: rotate(8deg) scale(0); transform-origin: 0 100%; filter: url(#oy);
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+  pointer-events: none;
+}
+.kraa.on { transform: rotate(8deg) scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .kuzgun.ucuyor img { animation: kalk 1.9s cubic-bezier(.4, 0, .4, 1) forwards; }
+  @keyframes kalk {
+    0% { translate: 0 0; rotate: 0deg; }
+    12% { translate: 0 -18px; rotate: -4deg; }
+    45% { translate: 160% -260%; rotate: -14deg; opacity: 1; }
+    46% { opacity: 0; }
+    60% { translate: -140% -240%; rotate: 10deg; opacity: 0; }
+    61% { opacity: 1; }
+    90% { translate: 0 -14px; rotate: 3deg; }
+    100% { translate: 0 0; rotate: 0deg; }
+  }
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
